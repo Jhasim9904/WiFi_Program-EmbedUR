@@ -1,0 +1,55 @@
+Module 2 – Assignment Answers
+
+1. Brief about Split-MAC architecture and how it improves the AP's performance
+
+Split-MAC architecture is a design approach used in enterprise wireless networks where the functionalities of the MAC layer are divided between the Lightweight Access Point AP and the Wireless LAN Controller WLC. In this architecture, the AP handles time-critical functions such as frame transmission, acknowledgements, encryption/decryption, and beacon generation, while the controller manages non-time-critical functions such as authentication, policy enforcement, roaming decisions, and Quality of Service QoS.
+
+This separation improves performance by reducing the processing load on the AP, making it lightweight and efficient. At the same time, centralized control through the WLC allows for better scalability, easier management, and consistent policy enforcement across multiple APs. For example, in a campus network with hundreds of APs, administrators can configure settings once on the controller, and the changes are automatically applied to all APs, improving operational efficiency and network performance.
+
+2. Describe about CAPWAP, explain the flow between AP and Controller
+
+CAPWAP Control and Provisioning of Wireless Access Points is a protocol used to establish communication between a Lightweight AP and a Wireless LAN Controller WLC. It enables centralized management and configuration of access points in enterprise networks.
+
+The CAPWAP process begins when the AP obtains an IP address using DHCP. It then performs controller discovery using methods such as DHCP Option 43, DNS resolution, or broadcast messages. Once the controller is discovered, the AP initiates a join request, and the WLC authenticates the AP. After successful authentication, a secure CAPWAP tunnel is established between the AP and the controller. The AP then downloads configuration parameters such as SSID, security policies, and operational settings from the controller. Finally, the AP becomes operational and starts serving wireless clients. This process ensures centralized control, simplified management, and efficient network operation.
+
+3. Where does CAPWAP fit in the OSI model, and what are the two tunnels in CAPWAP and their purpose?
+
+CAPWAP operates at the Network Layer Layer 3 of the OSI model and uses UDP for communication between the AP and the controller. It enables communication across routed networks, making it suitable for large-scale deployments.
+
+CAPWAP establishes two logical tunnels the Control Tunnel and the Data Tunnel. The Control Tunnel is used for management and signaling purposes, including configuration updates, keepalive messages, and AP management. This tunnel is secured using DTLS Datagram Transport Layer Security to ensure encryption and integrity. The Data Tunnel is used to carry user data traffic between the wireless clients and the controller. Depending on the deployment mode, this traffic may or may not be encrypted. For example, in local mode, all client traffic is tunneled to the controller, while in other modes, it may be locally switched. Thus, the control tunnel handles communication between AP and controller, while the data tunnel carries actual client data.
+
+4. What is the difference between Lightweight APs and Cloud-based APs?
+
+Lightweight Access Points APs operate in conjunction with a local Wireless LAN Controller WLC and rely on protocols like CAPWAP for communication. All configuration, management, and policy decisions are handled centrally by the controller within the organization’s network. This provides greater control, security, and customization, making it suitable for enterprise environments.
+
+Cloud-based APs, on the other hand, are managed through a cloud platform without the need for an on-premises controller. These APs connect to cloud servers over the internet for configuration and monitoring. A common example is Cisco Meraki, where administrators can manage the entire network remotely through a web dashboard. Cloud-based APs offer easier deployment and scalability but depend on internet connectivity for management. Therefore, lightweight APs provide more control within local infrastructure, while cloud-based APs offer flexibility and ease of management.
+
+5. How is the CAPWAP tunnel maintained between AP and Controller?
+
+The CAPWAP tunnel between the AP and the controller is maintained using mechanisms such as keepalive messages, heartbeat signals, and secure communication protocols. The AP and WLC periodically exchange keepalive messages to confirm that the connection is active. If these messages are not received within a specified interval, the connection is assumed to be lost.
+
+The Control Tunnel is secured using DTLS, ensuring that management communication remains encrypted and protected from unauthorized access. In case of a tunnel failure, the AP automatically initiates a rejoin process to re-establish the connection with the controller. For example, if network connectivity is temporarily disrupted, the AP will attempt to reconnect to the WLC without manual intervention. This continuous monitoring and recovery mechanism ensures stable and reliable communication between the AP and the controller.
+
+6. What is the difference between Sniffer mode and Monitor mode, and their use cases?
+
+Sniffer mode and Monitor mode are special operational modes of an access point used for analysis and troubleshooting. In Sniffer mode, the AP captures wireless packets and forwards them to an external analysis tool such as Wireshark. It does not process the packets locally but allows detailed inspection of packet-level data, making it useful for debugging issues such as authentication failures or connectivity problems.
+
+In contrast, Monitor mode allows the AP to scan the wireless environment and analyze radio frequency conditions. It detects rogue access points, interference, and security threats without forwarding raw packet data externally. Monitor mode is primarily used for network security and performance monitoring. For example, a network administrator may use sniffer mode to analyze a specific client issue, while monitor mode is used to continuously monitor the network for unauthorized devices or interference. Thus, sniffer mode is used for deep packet analysis, whereas monitor mode is used for environmental monitoring and security.
+
+7. If WLC is deployed in WAN, which AP mode is best for local network and how?
+
+When a Wireless LAN Controller WLC is deployed in a WAN environment, the best AP mode for the local network is FlexConnect mode. In this mode, the AP maintains control communication with the WLC over the WAN, but it handles data traffic locally without sending it to the controller.
+
+This approach reduces WAN bandwidth usage and minimizes latency, as client traffic does not need to traverse the WAN to reach the controller. For example, in a branch office connected to a central WLC at headquarters, FlexConnect allows users to access local resources and the internet directly, while still being managed centrally by the controller. This ensures efficient network performance and scalability in distributed environments. Therefore, FlexConnect mode is ideal when the controller is located remotely.
+
+8. What are the challenges of deploying autonomous APs more than 50 in a large network like a university?
+
+Deploying autonomous APs in large networks presents several challenges due to the lack of centralized management. Each AP must be configured individually, leading to increased administrative effort and the possibility of inconsistent configurations. This lack of uniformity can result in network instability and performance issues.
+
+Scalability becomes a major concern as the number of APs increases, making it difficult to manage and maintain the network efficiently. Additionally, autonomous APs do not support seamless roaming, which can lead to frequent disconnections as users move across different coverage areas. Security management is also challenging, as enforcing consistent policies across all APs is difficult. Troubleshooting becomes complex due to the absence of centralized monitoring and visibility. For example, in a university with hundreds of users, managing more than 50 autonomous APs manually would lead to configuration errors, poor user experience, and increased operational overhead. Hence, autonomous APs are not suitable for large-scale deployments.
+
+9. What happens to a wireless client connected to a Lightweight AP in local mode if the WLC goes down?
+
+When a Lightweight AP is operating in local mode, it relies entirely on the Wireless LAN Controller WLC for both control and data forwarding. If the WLC goes down, the AP loses its connection to the controller, which significantly impacts network operation.
+
+Existing clients that are already connected may continue to function for a short duration, but eventually they will lose connectivity as authentication and session management processes fail. New clients will not be able to connect to the network because the AP cannot process authentication requests independently. Additionally, since data traffic is tunneled through the controller in local mode, the loss of the WLC disrupts all data communication. However, in certain configurations such as FlexConnect with local switching, clients may still be able to access local resources even if the controller is unavailable. This scenario highlights the importance of controller redundancy and high availability in enterprise wireless networks.

@@ -1,0 +1,61 @@
+Module 1 – Assignment Answers
+
+1. In which OSI layer does the Wi-Fi standard/protocol fit?
+
+Wi-Fi, based on the IEEE 802.11 standard, operates in both the Physical Layer Layer 1 and the Data Link Layer Layer 2 of the OSI model. At the Physical Layer, Wi-Fi is responsible for transmitting and receiving raw bits over the air using radio frequency signals. This includes defining frequency bands such as 2.4 GHz, 5 GHz, and 6 GHz, along with modulation techniques like Orthogonal Frequency Division Multiplexing OFDM and Quadrature Amplitude Modulation QAM. At the Data Link Layer, specifically within the MAC Media Access Control sublayer, Wi-Fi handles frame formatting, MAC addressing, medium access control, and error detection.
+
+The MAC layer ensures that multiple devices can share the same wireless medium efficiently without collisions by using mechanisms such as Carrier Sense Multiple Access with Collision Avoidance CSMA/CA. For example, when multiple devices such as a smartphone and a laptop are connected to the same Wi-Fi network, the MAC layer coordinates their transmissions so that data is sent without interference. Thus, Wi-Fi functions as both a transmission technology and a coordination mechanism within the lower layers of the OSI model.
+
+2. Wi-Fi devices used in daily life and their wireless capabilities with generation mapping
+
+In everyday life, several devices rely on Wi-Fi connectivity, including smartphones, laptops, and smart TVs. Each of these devices supports different Wi-Fi standards and capabilities depending on their hardware. For instance, a modern smartphone typically supports IEEE 802.11ax Wi-Fi 6, which allows operation on both 2.4 GHz and 5 GHz bands, supports higher channel widths up to 160 MHz, and provides improved performance in dense environments. A typical laptop may support IEEE 802.11ac Wi-Fi 5, offering dual-band connectivity, multiple-input multiple-output MIMO capabilities, and speeds up to several hundred Mbps or more. A smart TV often supports IEEE 802.11n Wi-Fi 4, which provides moderate speeds and is sufficient for streaming applications.
+
+For example, when a smartphone connects to a Wi-Fi 6 router, it can achieve higher throughput and better efficiency compared to a smart TV using Wi-Fi 4. This mapping of devices to Wi-Fi generations highlights how newer standards improve speed, capacity, and reliability. Therefore, understanding device capabilities helps in optimizing network performance and ensuring compatibility.
+
+3. What is BSS and ESS?
+
+A Basic Service Set BSS is the fundamental building block of a wireless local area network. It consists of a single Access Point AP and all the wireless devices associated with it. Each BSS is uniquely identified by a BSSID, which is typically the MAC address of the access point. The coverage area of a BSS is limited to the range of that single AP. For example, a home Wi-Fi router providing connectivity to a smartphone, laptop, and smart TV represents a single BSS.
+
+An Extended Service Set ESS, on the other hand, is formed by connecting multiple BSSs together through a distribution system, usually a wired network. All the access points in an ESS share the same SSID, allowing users to move seamlessly between different coverage areas without losing connectivity. This process is known as roaming. For example, in a college campus or enterprise environment, multiple APs are deployed across different floors or buildings, all broadcasting the same network name. As a user moves, their device automatically switches between APs while maintaining a continuous connection. Thus, BSS represents a single AP network, while ESS represents a larger, scalable network formed by multiple APs.
+
+4. Basic functionalities of a Wi-Fi Access Point
+
+A Wi-Fi Access Point AP performs several critical functions that enable wireless communication within a network. One of its primary roles is to act as a bridge between wireless devices and the wired network infrastructure. It receives data from wireless clients and forwards it to the wired network, and vice versa. Additionally, the AP is responsible for managing the process of authentication and association, ensuring that only authorized devices can connect to the network.
+
+The access point also handles data transmission over the air by converting digital data into radio signals and transmitting them using defined frequencies and modulation schemes. It manages multiple connected devices by coordinating access to the shared wireless medium, thereby minimizing collisions and ensuring efficient communication. Furthermore, the AP enforces security policies such as encryption WPA2 or WPA3 and access control. It continuously broadcasts the SSID to allow devices to discover and connect to the network. For example, in a home network, the router acts as an AP by connecting multiple devices to the internet while managing traffic and maintaining security.
+
+5. Difference between Bridge mode and Repeater mode
+
+Bridge mode and repeater mode are two different configurations used in wireless networking for extending or connecting networks. In bridge mode, the device connects two separate networks, typically using a wired or wireless link, and allows them to function as a single network. It does not amplify or extend the wireless signal but instead creates a direct link between two network segments. This mode is commonly used to connect two buildings or network segments over a distance.
+
+In contrast, repeater mode is used to extend the coverage area of an existing wireless network. The repeater receives the wireless signal from the main access point, amplifies it, and retransmits it to areas where the signal is weak. However, this process reduces the overall network speed because the repeater uses the same channel for both receiving and transmitting data. For example, in a large home, a repeater may be used to extend Wi-Fi coverage to a distant room, while bridge mode may be used to connect two separate buildings wirelessly. Thus, bridge mode focuses on connectivity between networks, while repeater mode focuses on extending coverage.
+
+6. What are the differences between 802.11a and 802.11b?
+
+The IEEE 802.11a and IEEE 802.11b standards are early wireless communication protocols that differ significantly in terms of frequency, speed, and performance. 802.11a operates in the 5 GHz frequency band and supports a maximum data rate of up to 54 Mbps. It uses OFDM modulation, which provides better efficiency and lower interference. However, its higher frequency results in shorter range and reduced ability to penetrate obstacles such as walls.
+
+On the other hand, 802.11b operates in the 2.4 GHz band and supports a maximum data rate of up to 11 Mbps. It uses Direct Sequence Spread Spectrum DSSS modulation and provides better coverage due to its lower frequency. However, it is more susceptible to interference from other devices operating in the same band, such as Bluetooth devices and microwave ovens. For example, in a home environment, 802.11b may provide wider coverage but lower speeds, while 802.11a may offer higher speeds but limited range. These differences highlight the trade-off between coverage and performance in wireless communication.
+
+7. Comparison between 2.4 GHz and 5 GHz operation
+
+When a Wi-Fi device is configured to operate on 2.4 GHz and 5 GHz bands separately, several differences can be observed in terms of performance and behavior. The 2.4 GHz band provides better coverage and stronger signal strength due to its lower frequency, which allows signals to travel longer distances and penetrate walls more effectively. However, it offers lower data rates and is more prone to interference because many devices operate in this band.
+
+In contrast, the 5 GHz band provides higher data rates and better performance due to wider channel bandwidths and less interference. However, its higher frequency results in shorter range and weaker signal strength, especially through obstacles. For example, when a laptop is connected to a 2.4 GHz network, it may show strong signal strength but lower speed, whereas on a 5 GHz network, it may achieve higher speeds but with reduced signal strength if the distance from the router is significant. This comparison demonstrates the trade-off between coverage and performance, and modern networks often use both bands simultaneously to optimize user experience.
+
+8. What is the difference between IEEE and WFA?
+
+The IEEE Institute of Electrical and Electronics Engineers is responsible for developing and maintaining technical standards for wireless communication, including the IEEE 802.11 family of protocols. It defines the technical specifications, such as frequency usage, modulation techniques, and communication protocols, that govern how Wi-Fi operates.
+
+The Wi-Fi Alliance, on the other hand, is responsible for certifying devices to ensure interoperability and compliance with these standards. It also provides user-friendly branding such as Wi-Fi 4, Wi-Fi 5, and Wi-Fi 6 to simplify understanding for consumers. For example, while IEEE defines how Wi-Fi should technically function, the Wi-Fi Alliance ensures that devices from different manufacturers can work together seamlessly. Thus, IEEE acts as the standard-setting body, while the Wi-Fi Alliance ensures compatibility and promotes adoption.
+
+9. Types of Wi-Fi internet connectivity backhaul and real example
+
+Wi-Fi backhaul refers to the method by which a wireless network connects to the internet. There are several types of backhaul technologies, including fiber FTTH, DSL, cable broadband, cellular 4G or 5G, and wireless backhaul. Fiber backhaul provides the highest speeds and lowest latency by using optical fiber cables. DSL uses telephone lines and offers moderate speeds, while cable broadband uses coaxial cables to deliver higher speeds than DSL. Cellular backhaul relies on mobile networks and is commonly used in portable hotspots, while wireless backhaul is used in remote areas where wired infrastructure is not available.
+
+In a typical home or college environment in India, fiber backhaul is commonly used, provided by ISPs such as Airtel, Jio, or ACT. For example, a home network may use FTTH with speeds ranging from 100 Mbps to 1 Gbps, providing low latency and high reliability. This backhaul connection feeds the Wi-Fi router, which then distributes internet access to connected devices. Therefore, the performance of a Wi-Fi network is heavily dependent on the quality of its backhaul connection.
+
+10. Wi-Fi topologies and their use cases
+
+Wi-Fi networks can be deployed using different topologies depending on the requirements. The most common topology is the infrastructure mode, where all devices connect to a central access point. This is widely used in homes, offices, and enterprises. Another topology is ad hoc mode, where devices connect directly to each other without an access point. This is used for temporary or peer to peer communication.
+
+Mesh topology involves multiple access points connected wirelessly to form a self healing and scalable network. It is commonly used in large homes, campuses, and smart city deployments. Point to point topology connects two locations directly, often used to link buildings, while point to multipoint topology connects one central node to multiple clients, commonly used by internet service providers. For example, a college campus may use infrastructure mode with multiple access points forming an ESS, while a large residential setup may use mesh networking for seamless coverage. Each topology is chosen based on factors such as coverage area, scalability, and performance requirements.

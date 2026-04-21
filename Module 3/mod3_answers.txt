@@ -1,0 +1,71 @@
+Module 3 – Assignment Answers
+
+1. What are the different 802.11 PHY layer standards? Compare their characteristics.
+
+The Physical Layer PHY standards defined under IEEE 802.11 specify how data is transmitted over the wireless medium. Different PHY standards have evolved over time to improve speed, efficiency, and reliability. Early standards such as 802.11b operated in the 2.4 GHz band with speeds up to 11 Mbps using DSSS, while 802.11a and 802.11g introduced OFDM and supported speeds up to 54 Mbps in 5 GHz and 2.4 GHz bands respectively. Later, 802.11n Wi-Fi 4 introduced MIMO Multiple Input Multiple Output technology, enabling speeds up to 600 Mbps and operation in both 2.4 GHz and 5 GHz bands. The 802.11ac Wi-Fi 5 standard improved performance further using wider channels and MU-MIMO, reaching multi-gigabit speeds in the 5 GHz band. The latest 802.11ax Wi-Fi 6 standard enhances efficiency using OFDMA Orthogonal Frequency Division Multiple Access and operates in 2.4 GHz, 5 GHz, and 6 GHz bands. These standards differ in terms of frequency, speed, modulation, and efficiency, with newer standards focusing more on multi-user performance and network efficiency.
+
+2. What are DSSS and FHSS? How do they work?
+
+DSSS Direct Sequence Spread Spectrum and FHSS Frequency Hopping Spread Spectrum are early spread spectrum techniques used in wireless communication to improve signal robustness and reduce interference. In DSSS, the data signal is spread across a wider frequency band using a pseudo-random chipping code. This spreading makes the signal more resistant to noise and interference, as even if part of the signal is corrupted, the original data can still be recovered. DSSS was used in early Wi-Fi standards such as 802.11b.
+
+In contrast, FHSS works by rapidly switching the carrier frequency across multiple channels in a predefined sequence known to both transmitter and receiver. This hopping mechanism reduces the impact of interference and makes the signal more secure, as it is difficult to intercept. However, FHSS provides lower data rates compared to DSSS. For example, DSSS provides more stable communication in noisy environments, while FHSS is more resistant to intentional interference. Modern Wi-Fi systems have replaced these techniques with more efficient methods such as OFDM.
+
+3. How do modulation schemes work in the PHY layer? Compare different modulation schemes and their performance across various Wi-Fi standards.
+
+Modulation schemes in the PHY layer are used to convert digital data into radio signals for transmission over the air. This is achieved by varying properties of the carrier signal such as amplitude, phase, or frequency. Common modulation techniques used in Wi-Fi include BPSK, QPSK, and QAM Quadrature Amplitude Modulation. Each scheme determines how many bits can be transmitted per symbol.
+
+Lower-order modulation schemes such as BPSK Binary Phase Shift Keying transmit fewer bits per symbol but are more robust and reliable in poor signal conditions. Higher-order schemes such as 64-QAM, 256-QAM, and 1024-QAM transmit more bits per symbol, resulting in higher data rates but requiring better signal quality. For example, 802.11n uses up to 64-QAM, while 802.11ac and 802.11ax use 256-QAM and 1024-QAM respectively to achieve higher speeds. Thus, there is a trade-off between data rate and signal reliability, and modern Wi-Fi systems dynamically adjust modulation based on signal strength and interference.
+
+4. What is the significance of OFDM in WLAN? How does it improve performance?
+
+OFDM Orthogonal Frequency Division Multiplexing is a key technology used in modern WLAN standards to improve data transmission efficiency and reliability. It works by dividing a single wide frequency channel into multiple smaller subcarriers, each carrying a portion of the data simultaneously. These subcarriers are orthogonal to each other, meaning they do not interfere despite being closely spaced.
+
+The use of OFDM significantly improves performance by reducing the impact of multipath fading and interference, which are common in wireless environments. It allows efficient utilization of the available bandwidth and supports higher data rates. For example, instead of sending data over one high-speed channel, OFDM transmits data in parallel across multiple subcarriers, making the system more robust and efficient. This technology is used in standards such as 802.11a, 802.11g, 802.11n, 802.11ac, and 802.11ax, forming the foundation of modern Wi-Fi communication.
+
+5. How are frequency bands divided for Wi-Fi? Explain different bands and their channels.
+
+Wi-Fi operates in multiple frequency bands, primarily 2.4 GHz, 5 GHz, and 6 GHz, each divided into channels. The 2.4 GHz band offers wider coverage and better penetration through obstacles but has limited non-overlapping channels typically three, leading to higher interference. The 5 GHz band provides more channels and less interference, allowing higher data rates but with reduced range compared to 2.4 GHz. The 6 GHz band, introduced with Wi-Fi 6E, offers even more spectrum, enabling higher capacity and minimal interference.
+
+Each band is divided into channels that represent specific frequency ranges used for communication. For example, in the 2.4 GHz band, channels overlap significantly, while in the 5 GHz and 6 GHz bands, there are more non-overlapping channels, allowing better performance in dense environments. For instance, a home network may use the 2.4 GHz band for wider coverage and the 5 GHz band for high-speed applications such as streaming. Thus, proper channel selection and band usage are essential for optimizing network performance.
+
+6. What is the role of Guard Intervals in WLAN transmission? How does a short Guard Interval improve efficiency?
+
+A Guard Interval GI is a small time gap inserted between transmitted symbols in WLAN communication to prevent inter-symbol interference ISI caused by multipath propagation. In wireless environments, signals may take multiple paths to reach the receiver, causing overlapping of symbols and potential data errors. The guard interval ensures that delayed signals from previous transmissions do not interfere with the current symbol.
+
+A Short Guard Interval SGI reduces the duration of this gap, thereby increasing the number of symbols transmitted per unit time and improving overall data throughput. For example, reducing the guard interval from 800 ns to 400 ns increases efficiency and data rate. However, SGI requires a clean signal environment with minimal interference, as shorter intervals may increase the risk of errors. Therefore, while SGI improves performance, it is typically used in environments with good signal quality.
+
+7. Describe the structure of an 802.11 PHY layer frame. What are its key components?
+
+An 802.11 PHY layer frame, also known as a PPDU Physical Protocol Data Unit, is the format used to transmit data over the wireless medium. It consists of three main components the Preamble, the PLCP Header, and the Payload. The preamble is used for synchronization and allows the receiver to detect the start of the frame and prepare for data reception. The PLCP Physical Layer Convergence Procedure header contains important information such as data rate and frame length, enabling the receiver to correctly interpret the incoming data.
+
+The payload carries the actual data, which includes the MAC frame received from the upper layer. For example, before a device can decode incoming data, it must first use the preamble to synchronize with the signal, then read the header to understand how to process the payload. This structured format ensures reliable and efficient communication in wireless networks.
+
+8. What is the difference between OFDM and OFDMA?
+
+OFDM Orthogonal Frequency Division Multiplexing and OFDMA Orthogonal Frequency Division Multiple Access are related technologies used in Wi-Fi for data transmission. OFDM divides a channel into multiple subcarriers and transmits data for a single user at a time, making it efficient for high-speed communication but less effective in multi-user environments.
+
+OFDMA extends this concept by dividing the channel into smaller resource units and allowing multiple users to transmit simultaneously. This significantly improves efficiency and reduces latency in dense networks with many connected devices. For example, while OFDM may allocate the entire channel to one device, OFDMA can allocate different portions of the channel to multiple devices at the same time. OFDMA is a key feature of Wi-Fi 6, enabling better performance in environments such as offices and IoT deployments.
+
+9. What is the difference between MIMO and MU-MIMO?
+
+MIMO Multiple Input Multiple Output and MU-MIMO Multi-User MIMO are technologies that use multiple antennas to improve wireless performance. MIMO allows a single device to use multiple spatial streams, increasing data throughput and reliability for that specific device. It enhances performance by transmitting multiple data streams simultaneously over the same channel.
+
+MU-MIMO extends this capability by allowing the access point to communicate with multiple devices simultaneously, rather than serving one device at a time. This improves overall network capacity and efficiency, especially in environments with many connected users. For example, in a home network, MIMO improves speed for one device, while MU-MIMO allows multiple devices such as smartphones and laptops to receive data concurrently. Thus, MIMO improves individual performance, while MU-MIMO enhances multi-user efficiency.
+
+10. What are PPDU, PLCP, and PMD in the PHY layer?
+
+In the PHY layer, PPDU Physical Protocol Data Unit, PLCP Physical Layer Convergence Procedure, and PMD Physical Medium Dependent are key components that enable wireless communication. The PPDU is the complete physical layer frame transmitted over the air, containing all necessary information for communication.
+
+The PLCP acts as an interface between the MAC layer and the PHY layer. It takes data from the MAC layer, adds necessary headers, and prepares it for transmission. The PMD is responsible for the actual transmission and reception of signals over the wireless medium, including modulation, demodulation, and signal processing. For example, the PLCP prepares the data, the PMD transmits it as a radio signal, and the PPDU represents the final transmitted frame. Together, these components ensure proper communication between layers and efficient data transmission.
+
+11. What are the types of PPDU? Explain the PPDU frame format across different Wi-Fi generations.
+
+Different Wi-Fi generations use different PPDU formats to support varying capabilities and performance enhancements. The main types include Legacy PPDU, HT PPDU High Throughput, VHT PPDU Very High Throughput, and HE PPDU High Efficiency. Legacy PPDU, used in older standards such as 802.11a or 802.11g, supports basic data transmission with limited speed.
+
+HT PPDU, introduced in 802.11n, adds support for MIMO and higher data rates. VHT PPDU, used in 802.11ac, further enhances performance with wider channel bandwidths and MU-MIMO. HE PPDU, introduced in 802.11ax, incorporates advanced features such as OFDMA and improved efficiency for dense environments. Although the basic structure remains similar preamble, header, payload, each generation adds new fields and enhancements to support higher performance and multi-user capabilities. This evolution reflects the continuous improvement of Wi-Fi technology.
+
+12. How is the data rate calculated?
+
+The data rate in WLAN is determined by several key factors, including channel bandwidth, modulation scheme, coding rate, and number of spatial streams. A wider channel bandwidth allows more data to be transmitted simultaneously, while higher-order modulation schemes increase the number of bits transmitted per symbol. The coding rate determines how much of the transmitted data is actual information versus error correction.
+
+Additionally, the use of multiple spatial streams in MIMO systems further increases the data rate by transmitting parallel data streams. For example, increasing the channel bandwidth from 20 MHz to 80 MHz can significantly boost the data rate, and using multiple antennas can multiply this effect. Therefore, the data rate is directly proportional to bandwidth, modulation efficiency, and the number of spatial streams, and it varies dynamically based on signal conditions and network environment.

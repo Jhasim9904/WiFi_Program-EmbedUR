@@ -1,0 +1,61 @@
+Module 6 – Assignment Answers Wi-Fi Security
+
+1. What are the pillars of Wi-Fi security?
+
+The fundamental pillars of Wi-Fi security are Confidentiality, Integrity, and Authentication. Confidentiality ensures that data transmitted over the wireless network is protected from unauthorized access through encryption techniques. Integrity ensures that the data is not altered or tampered with during transmission, typically achieved using hashing and message integrity checks. Authentication verifies the identity of devices attempting to connect to the network, ensuring that only authorized users are granted access. Together, these pillars form the foundation of secure wireless communication. For example, when a user connects to a secure Wi-Fi network, encryption protects the data, integrity checks ensure data is not modified, and authentication confirms the user’s identity before granting access.
+
+2. Explain the difference between authentication and encryption in Wi-Fi security
+
+Authentication and encryption are two essential but distinct components of Wi-Fi security. Authentication is the process of verifying the identity of a user or device before granting access to the network. This can be done using methods such as passwords, certificates, or enterprise authentication protocols. In contrast, encryption is the process of converting data into a secure format so that it cannot be read by unauthorized users during transmission.
+
+For example, when connecting to a Wi-Fi network, authentication occurs first when the user enters the correct password. Once authenticated, encryption ensures that the data exchanged between the client and the access point remains confidential. Thus, authentication controls access, while encryption protects the data being transmitted.
+
+3. Explain the differences between WEP, WPA, WPA2, and WPA3
+
+Wi-Fi security protocols have evolved significantly over time to address vulnerabilities and improve protection. WEP Wired Equivalent Privacy was the first security protocol, using basic encryption techniques that were later found to be weak. WPA Wi-Fi Protected Access was introduced as an improvement over WEP, incorporating TKIP Temporal Key Integrity Protocol to enhance security.
+
+WPA2, based on the IEEE 802.11i standard, introduced AES Advanced Encryption Standard, providing strong encryption and improved security. WPA3 is the latest protocol, offering enhanced protection through features such as SAE Simultaneous Authentication of Equals, which prevents offline password attacks, and improved encryption mechanisms.
+
+For example, while WEP can be cracked easily, WPA2 provides strong encryption suitable for most networks, and WPA3 offers advanced security for modern environments. Thus, each protocol represents a step forward in strengthening wireless security.
+
+4. Why is WEP considered insecure compared to WPA2 or WPA3?
+
+WEP Wired Equivalent Privacy is considered insecure due to several critical vulnerabilities in its design. It uses a static encryption key and a weak RC4 encryption algorithm, which makes it susceptible to attacks such as key reuse and statistical analysis. Additionally, WEP lacks proper mechanisms for key management and integrity protection, allowing attackers to easily intercept and decrypt data.
+
+In contrast, WPA2 and WPA3 use stronger encryption methods such as AES and dynamic key generation, making them significantly more secure. For example, an attacker can crack a WEP protected network within minutes using readily available tools, whereas WPA2 and WPA3 networks require much more sophisticated attacks. Due to these weaknesses, WEP is no longer recommended for use in modern networks.
+
+5. Why was WPA2 introduced?
+
+WPA2 was introduced to address the security limitations of earlier protocols such as WEP and WPA. While WPA improved security using TKIP, it still relied on the RC4 algorithm, which had inherent weaknesses. WPA2 introduced AES based encryption, providing a much higher level of security and robustness.
+
+The primary goal of WPA2 was to ensure stronger data protection, improved key management, and compliance with security standards such as IEEE 802.11i. For example, WPA2 is widely used in home and enterprise networks because it provides reliable encryption and secure authentication mechanisms. Thus, WPA2 became the standard for secure wireless communication for many years.
+
+6. What is the role of the Pairwise Master Key PMK in the 4 way handshake?
+
+The Pairwise Master Key PMK is a crucial component in the 4 way handshake process used in WPA2 and WPA3 networks. It serves as the base key from which other encryption keys are derived. The PMK is generated either from a pre shared key in personal networks or through authentication mechanisms such as 802.1X in enterprise networks.
+
+During the 4 way handshake, the PMK is used along with random values nonces exchanged between the client and the access point to derive the Pairwise Transient Key PTK. This PTK is then used to encrypt unicast communication between the client and the access point. For example, even if two users connect to the same network, each session generates unique keys derived from the PMK, ensuring secure communication. Thus, the PMK plays a foundational role in establishing secure wireless sessions.
+
+7. How does the 4 way handshake ensure mutual authentication between the client and the access point?
+
+The 4 way handshake ensures mutual authentication by verifying that both the client and the access point possess the same Pairwise Master Key PMK without directly transmitting it. During the handshake, both parties exchange random values ANonce and SNonce and independently generate the Pairwise Transient Key PTK.
+
+Each message in the handshake includes a Message Integrity Code MIC, which is calculated using the derived key. If the MIC values match on both sides, it confirms that both the client and the access point have successfully derived the same key, thereby authenticating each other. For example, if an attacker does not have the correct PMK, they will not be able to generate the correct MIC, and the handshake will fail. This process ensures that both parties are legitimate and establishes a secure communication channel.
+
+8. What will happen if we put a wrong passphrase during a 4 way handshake?
+
+If an incorrect passphrase is entered during the connection process, the 4 way handshake will fail. This is because the wrong passphrase results in an incorrect Pairwise Master Key PMK being generated. As a result, the client and the access point will derive different Pairwise Transient Keys PTK during the handshake.
+
+Since the keys do not match, the Message Integrity Code MIC validation will fail, and the authentication process will not be completed. Consequently, the client will not be able to connect to the network. For example, when a user enters an incorrect Wi-Fi password, the device may attempt to connect but ultimately displays an authentication failure message. This mechanism ensures that only users with the correct credentials can access the network.
+
+9. What problem does 802.1X solve in a network?
+
+IEEE 802.1X is a network access control protocol that addresses the problem of unauthorized access in both wired and wireless networks. In traditional networks using shared passwords, it is difficult to manage access and revoke permissions for individual users. 802.1X solves this issue by providing individual user authentication through a centralized authentication server, such as a RADIUS server.
+
+This allows administrators to control who can access the network and apply policies based on user identity. For example, in an enterprise network, employees can authenticate using their credentials, and access can be revoked immediately if needed. Thus, 802.1X enhances security by replacing shared credentials with user specific authentication mechanisms.
+
+10. How does 802.1X enhance security over wireless networks?
+
+IEEE 802.1X enhances wireless security by providing strong authentication, dynamic key management, and centralized control. It uses protocols such as EAP Extensible Authentication Protocol to authenticate users through a secure backend server, ensuring that only authorized devices can connect to the network.
+
+Additionally, 802.1X enables the generation of unique encryption keys for each session, improving data security and preventing key reuse. It also supports advanced security policies, such as role based access control and network segmentation. For example, in a corporate environment, different users can be assigned different access levels based on their roles, ensuring secure and controlled network access. Thus, 802.1X significantly enhances the overall security of wireless networks compared to traditional pre shared key methods.

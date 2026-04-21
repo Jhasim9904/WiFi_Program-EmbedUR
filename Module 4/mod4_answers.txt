@@ -1,0 +1,61 @@
+Module 4 – Assignment Answers
+
+1. What is the significance of MAC layer and in which position it is placed in the OSI model
+
+The MAC Media Access Control layer is a critical component of the Data Link Layer Layer 2 in the OSI model, as defined by the IEEE 802.11 standard. It is responsible for controlling how devices access the shared wireless medium and ensures efficient and reliable communication between devices. The MAC layer performs key functions such as frame formatting, MAC addressing, error detection, and medium access control. Unlike wired networks, wireless communication is prone to interference and collisions, making the MAC layer essential for coordinating transmissions and avoiding data corruption. For example, when multiple devices attempt to transmit data over Wi-Fi, the MAC layer ensures that they access the channel in a controlled manner, preventing collisions and maintaining network stability.
+
+2. Describe the frame format of the 802.11 MAC header and explain the purpose of each fields
+
+The 802.11 MAC frame format consists of several fields that enable proper communication and coordination between wireless devices. The key components include the Frame Control field, Duration field, Address fields, Sequence Control field, Payload, and Frame Check Sequence FCS. The Frame Control field specifies the type of frame management, control, or data and contains flags such as retry and power management indicators. The Duration field indicates the time for which the wireless medium will be reserved, helping in medium access coordination.
+
+The Address fields include up to four MAC addresses, identifying the source, destination, transmitter, and receiver. The Sequence Control field is used for ordering frames and detecting duplicates, ensuring proper delivery. The Payload carries the actual data being transmitted, while the FCS is used for error detection to verify data integrity. For example, when a data frame is transmitted, the receiver uses the sequence number to ensure correct ordering and the FCS to detect any transmission errors. This structured format enables reliable communication in a shared wireless environment.
+
+3. Please list all the MAC layer functionalities in all Management, Control and Data plane
+
+The MAC layer functionalities are categorized into three main planes Management Plane, Control Plane, and Data Plane. The Management Plane handles operations related to network discovery and connection establishment, including scanning, authentication, association, and beacon transmission. These functions are essential for enabling devices to discover and join wireless networks.
+
+The Control Plane is responsible for coordinating access to the wireless medium and ensuring reliable communication. It includes mechanisms such as RTS CTS Request to Send Clear to Send, ACK Acknowledgement, and medium reservation techniques. These functions help prevent collisions and confirm successful data transmission. The Data Plane, on the other hand, is responsible for the actual transmission of user data between devices. It ensures that data frames are delivered from the source to the destination. Together, these planes provide a structured approach to managing, controlling, and transmitting data in wireless networks.
+
+4. Explain the scanning process and its types in detail
+
+The scanning process is the initial step performed by a wireless client to discover available networks. It involves searching for access points APs within range and evaluating their characteristics. There are two main types of scanning Passive Scanning and Active Scanning. In Passive Scanning, the client listens for beacon frames periodically broadcast by access points. These beacons contain information such as SSID, supported data rates, and security settings. This method generates minimal network traffic but may take longer to discover networks.
+
+In Active Scanning, the client actively sends probe request frames on different channels, and access points respond with probe response frames. This method enables faster discovery of networks but increases network traffic. For example, when a smartphone searches for available Wi-Fi networks, it typically uses active scanning to quickly list nearby networks. The client then evaluates parameters such as signal strength and security type before selecting a suitable network for connection.
+
+5. Brief about the client association process
+
+The client association process is the sequence of steps through which a wireless device connects to a Wi-Fi network. It begins with the scanning phase, where the client discovers available access points. This is followed by the authentication phase, where the client establishes its identity with the access point. Authentication may be open or secured depending on the network configuration.
+
+After successful authentication, the client sends an association request to the access point, which responds with an association response if the request is accepted. Once associated, the client becomes part of the network and can proceed to obtain an IP address, typically through DHCP. For example, when a user connects their smartphone to a home Wi-Fi network, the device scans for networks, authenticates using a password, associates with the router, and then receives an IP address. Association signifies that the device has joined the network, but full connectivity depends on further processes such as IP configuration and internet access.
+
+6. Explain each step involved in EAPOL 4-way handshake and the purpose of each keys derived from the process
+
+The EAPOL 4 way handshake is a security mechanism used in WPA2 and WPA3 networks to establish secure communication between a client and an access point. Its primary purpose is to derive encryption keys and ensure both parties share the same secret. The process involves four messages exchanged between the client and the AP.
+
+In the first step, the AP sends a random value called ANonce to the client. In the second step, the client generates its own random value called SNonce and uses both nonces along with the Pairwise Master Key PMK to derive the Pairwise Transient Key PTK, which is then sent to the AP along with a message integrity code. In the third step, the AP also derives the PTK and sends the Group Temporal Key GTK to the client for broadcast traffic, along with confirmation of key installation. In the final step, the client acknowledges the process, completing the handshake.
+
+The PTK is used for securing unicast communication between the client and AP, while the GTK is used for encrypting broadcast and multicast traffic. This process ensures confidentiality, integrity, and authentication in wireless communication.
+
+7. Describe the power saving scheme in MAC layer and explore the types of power saving mechanisms
+
+The MAC layer includes power saving mechanisms to reduce energy consumption in wireless devices, especially battery powered devices such as smartphones. The basic idea is that the client device enters a low power sleep state when it is not actively transmitting or receiving data. During this time, the access point buffers any incoming data for the client.
+
+In the Legacy Power Save mode, the client periodically wakes up to check for buffered data using beacon frames. In U-APSD Unscheduled Automatic Power Save Delivery, the client triggers data transmission from the AP, improving efficiency and reducing latency. Additionally, WMM Power Save is used for optimizing power consumption in multimedia applications such as voice and video. For example, a smartphone conserves battery by sleeping when idle and waking up periodically to receive notifications. These mechanisms help balance performance and energy efficiency in wireless networks.
+
+8. Describe the Medium Access Control methodologies
+
+The Medium Access Control methodology in wireless networks is based on CSMA CA Carrier Sense Multiple Access with Collision Avoidance. Since wireless devices cannot detect collisions directly, CSMA CA is used to minimize the chances of collisions. In this method, a device first listens to the channel to determine if it is idle. If the channel is free, the device transmits data; if it is busy, the device waits for a random backoff period before attempting to transmit again.
+
+Additional mechanisms such as RTS CTS Request to Send Clear to Send are used to reserve the channel and avoid hidden node problems. The use of ACK Acknowledgement frames ensures reliable communication by confirming successful transmission. For example, when multiple devices are connected to a Wi-Fi network, CSMA CA ensures that each device gets a fair opportunity to transmit data without causing collisions. This methodology is essential for maintaining efficient and reliable communication in wireless environments.
+
+9. Brief about the Block ACK mechanism and its advantages
+
+The Block ACK mechanism is an enhancement in wireless communication that improves efficiency by reducing the number of acknowledgement frames. Instead of sending an ACK for each individual frame, the receiver sends a single Block Acknowledgement for multiple frames received successfully. This reduces protocol overhead and improves throughput.
+
+For example, in high speed data transmission scenarios, sending individual acknowledgements for each frame would consume significant bandwidth and reduce efficiency. By using Block ACK, multiple frames can be acknowledged together, resulting in faster and more efficient communication. This mechanism is widely used in modern Wi-Fi standards to enhance performance, especially in high throughput environments.
+
+10. Explain about A-MSDU, A-MPDU and A-MSDU in A-MPDU
+
+Frame aggregation techniques such as A-MSDU Aggregated MAC Service Data Unit and A-MPDU Aggregated MAC Protocol Data Unit are used to improve efficiency in wireless communication by combining multiple frames into a single transmission. In A-MSDU, multiple MSDUs are aggregated into a single frame with a common MAC header, reducing overhead but making the entire frame susceptible to retransmission in case of errors.
+
+In A-MPDU, multiple MPDUs are aggregated, each with its own MAC header and error checking, providing better reliability as only the erroneous frames need retransmission. A combination of both techniques, known as A-MSDU within A-MPDU, is also used to achieve maximum efficiency and reliability. For example, modern Wi-Fi networks use these aggregation techniques to increase throughput and optimize performance in high speed data transmission scenarios.
